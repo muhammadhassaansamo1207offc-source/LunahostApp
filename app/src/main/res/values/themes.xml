@@ -9,7 +9,6 @@
              system could paint before the WebView's first frame is white,
              not the theme's (often black) default. -->
         <item name="android:windowBackground">@color/windowBackground</item>
-        <item name="colorBackground">@color/white</item>
         <item name="android:colorBackground">@color/windowBackground</item>
         <item name="android:statusBarColor">@color/white</item>
         <item name="android:navigationBarColor">@color/white</item>
