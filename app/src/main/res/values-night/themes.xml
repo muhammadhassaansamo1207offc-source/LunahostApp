@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Lunahost" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+
+        <!-- This is the actual fix for the black flash: every surface the
+             system could paint before the WebView's first frame is white,
+             not the theme's (often black) default. -->
+        <item name="android:windowBackground">@color/windowBackground</item>
+        <item name="colorBackground">@color/white</item>
+        <item name="android:colorBackground">@color/windowBackground</item>
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+
+        <!-- Stop the OS from re-tinting a dark frame onto this window when
+             the device is in system dark mode. -->
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
+
+        <!-- Skip the default window-switch animation; it's what makes the
+             brief black frame visible when you alt-tab back into the app. -->
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+</resources>
